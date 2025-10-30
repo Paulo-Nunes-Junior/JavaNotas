@@ -23,7 +23,7 @@ public class NotaController {
     }
 
     // CREATE - Criar nota
-    @PostMapping("/salvar")
+    @PostMapping("/salvar/aluno/{id}")
     public ResponseEntity<?> criarNota(@RequestBody NotaRequest request) {
         try {
             Nota novaNota = notaService.adicionarNota(request.getAlunoId(), request.getValor());
@@ -34,7 +34,7 @@ public class NotaController {
     }
 
     // READ - Listar todas as notas de um aluno pelo ID
-    @GetMapping("/aluno/{id}")
+    @GetMapping("/listarAlunos/{id}")
     public ResponseEntity<?> listarNotasPorAluno(@PathVariable Long id) {
         try {
             List<Nota> notas = notaService.listarNotasPorAluno(id);
@@ -45,7 +45,7 @@ public class NotaController {
     }
 
     // READ - Listar notas de um aluno pelo nome
-    @GetMapping("/aluno/nome/{nome}")
+    @GetMapping("/buscarNotasPorNome/{nome}")
     public ResponseEntity<?> listarNotasPorAlunoNome(@PathVariable String nome) {
         try {
             List<Nota> notas = notaService.listarNotasPorAlunoNome(nome);
@@ -56,7 +56,7 @@ public class NotaController {
     }
 
     // READ - Calcular média de um aluno
-    @GetMapping("/aluno/{id}/media")
+    @GetMapping("/mediaPorAluno/{id}")
     public ResponseEntity<?> calcularMedia(@PathVariable Long id) {
         try {
             Double media = notaService.calcularMedia(id);

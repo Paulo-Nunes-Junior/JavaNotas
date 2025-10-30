@@ -22,12 +22,13 @@ public class Aluno {
     @Column(unique = true) // Define que o nome deve ser único no banco
     private String nome;
 
-    @OneToMany(mappedBy = "aluno", cascade = CascadeType.ALL) // Relacionamento OneToMany: um aluno possui várias notas
+    @OneToMany(mappedBy = "aluno", cascade = CascadeType.ALL, fetch = FetchType.EAGER)
+    private List<Nota> notas; // fetch é utilizado para carregar automaticamente as notas junto com o aluno.
+                              // Relacionamento OneToMany: um aluno possui várias notas
 
     @Schema(description = "Lista de notas do aluno") // Descrição para o Swagger
 
     @JsonIgnore // Ignora este campo na serialização JSON para evitar repetição/loop infinito
-    private List<Nota> notas;
 
     // Getter para o ID
     public Long getId() {

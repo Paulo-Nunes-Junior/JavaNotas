@@ -12,18 +12,12 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
-// Define que esta classe é uma entidade JPA
-@Entity
-
-// Define o nome da tabela no banco de dados
-@Table(name = "nota")
-
-// Descrição para documentação no Swagger
-@Schema(description = "Nota atribuída a um aluno")
+@Entity // Define que esta classe é uma entidade JPA
+@Table(name = "nota") // Define o nome da tabela no banco de dados
+@Schema(description = "Nota atribuída a um aluno") // Descrição para documentação no Swagger
 public class Nota {
 
-    // Campo ID, chave primária
-    @Id
+    @Id // Campo ID, chave primária
 
     // Define que o valor do ID será gerado automaticamente pelo banco
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -35,10 +29,12 @@ public class Nota {
 
     // Relacionamento ManyToOne: várias notas podem pertencer a um mesmo aluno
     @ManyToOne
+    @JoinColumn(name = "aluno_id", nullable = false)
+    @com.fasterxml.jackson.annotation.JsonBackReference
+    private Aluno aluno;
 
     // Define a coluna que faz o join com a tabela Aluno
     @JoinColumn(name = "aluno_id")
-    private Aluno aluno;
 
     // Getter para o ID
     public Long getId() {

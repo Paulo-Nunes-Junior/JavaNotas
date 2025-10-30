@@ -1,6 +1,7 @@
 package com.br.notas.controller;
 
 import com.br.notas.dto.AlunoRequest;
+import com.br.notas.dto.AlunoResponse;
 import com.br.notas.entity.Aluno;
 import com.br.notas.repository.AlunoRepository;
 
@@ -41,9 +42,12 @@ public class AlunoController {
 
     // READ - Listar todos
     @GetMapping("/listar")
-    public ResponseEntity<List<Aluno>> listarAlunos() {
-        List<Aluno> alunos = alunoRepository.findAll();
-        return ResponseEntity.ok(alunos);
+    public ResponseEntity<List<AlunoResponse>> listarAlunos() {
+        List<AlunoResponse> resposta = alunoRepository.findAll()
+                .stream()
+                .map(AlunoResponse::new)
+                .toList();
+        return ResponseEntity.ok(resposta);
     }
 
     // READ - Buscar por ID
@@ -51,7 +55,7 @@ public class AlunoController {
     public ResponseEntity<?> buscarAluno(@PathVariable Long id) {
         Optional<Aluno> alunoOpt = alunoRepository.findById(id);
         if (alunoOpt.isPresent()) {
-            return ResponseEntity.ok(alunoOpt.get());
+            return ResponseEntity.ok(new AlunoResponse(alunoOpt.get()));
         } else {
             return ResponseEntity.status(404).body("Aluno não encontrado");
         }
